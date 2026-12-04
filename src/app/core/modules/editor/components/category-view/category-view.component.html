@@ -1,0 +1,70 @@
+<div class="form">
+  <div class="left">
+    <div class="container">
+      <div *ngFor="let category of data.categories; let index = index">
+        <div
+          class="element"
+          [ngClass]="{ active: selectedCategoryId === category.id }"
+          mat-raised-button
+          (click)="selectCategory(category.id)"
+        >
+          {{ category.name }} (
+          <div *ngFor="let item of category.items; let i = index">
+            {{ item }}<span *ngIf="isNotLast(i, category.items)">,</span>
+          </div>
+          )
+        </div>
+      </div>
+      <button
+        class="endButton"
+        mat-raised-button
+        color="primary"
+        (click)="deleteCategory()"
+      >
+        Delete Channel
+      </button>
+    </div>
+  </div>
+  <div class="right">
+    <div class="container">
+      <div class="titel">Name of the new Channel:</div>
+
+      <div class="botPad">
+        <input class="largeInput" matInput [(ngModel)]="categoryName" />
+      </div>
+
+      <div class="titel">Channel Options:</div>
+
+      <div
+        *ngFor="
+          let item of categoryItems;
+          let index = index;
+          trackBy: trackByFn
+        "
+      >
+        <div class="botPad">
+          <input
+            class="largeInput"
+            matInput
+            [(ngModel)]="categoryItems[index]"
+          />
+        </div>
+      </div>
+
+      <div class="botPad plusButton">
+        <button mat-mini-fab (click)="addItem()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+
+      <button
+        class="endButton"
+        mat-raised-button
+        color="primary"
+        (click)="addCategory()"
+      >
+        Add Channel
+      </button>
+    </div>
+  </div>
+</div>

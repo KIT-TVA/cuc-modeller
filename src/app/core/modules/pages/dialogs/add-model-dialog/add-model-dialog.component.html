@@ -1,0 +1,75 @@
+<form [formGroup]="modelForm">
+  <h1>Neues Modell erstellen</h1>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Name:</mat-label>
+    <input matInput formControlName="name" placeholder="Modell Name" />
+    <mat-error
+      *ngIf="
+        modelForm.controls.name.touched &&
+        modelForm.controls.name.invalid &&
+        modelForm.controls.name.errors?.required
+      "
+    >
+      <span>Bitte geben Sie einen Name für das neue Modell an.</span>
+    </mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Beschreibung:</mat-label>
+    <textarea
+      matInput
+      formControlName="description"
+      placeholder="Beschreibung"
+      rows="5"
+    ></textarea>
+    <mat-error
+      *ngIf="
+        modelForm.controls.description.touched &&
+        modelForm.controls.description.invalid &&
+        modelForm.controls.description.errors?.required
+      "
+    >
+      <span>Bitte geben Sie eine Beschreibung für das neue Modell an.</span>
+    </mat-error>
+  </mat-form-field>
+
+  <div id="model-image">
+    <div id="file-preview" *ngIf="modelForm.controls.image.value">
+      <mat-icon>image</mat-icon>{{ modelForm.controls.image.value.name }}
+    </div>
+    <div id="file-upload">
+      <label for="input-file">
+        <mat-icon>upload</mat-icon>
+        Bild hochladen
+      </label>
+      <input
+        id="input-file"
+        type="file"
+        accept="image/*"
+        (change)="onFileChange($event)"
+        (click)="modelForm.controls.image.markAsTouched()"
+      />
+    </div>
+    <br />
+    <mat-error
+      *ngIf="
+        modelForm.controls.image.touched &&
+        modelForm.controls.image.invalid &&
+        modelForm.controls.image.errors?.required
+      "
+    >
+      <span>Bitte laden Sie ein Bild für das neue Modell hoch.</span>
+    </mat-error>
+  </div>
+
+  <div class="actions">
+    <button mat-raised-button color="warn" (click)="dialogRef.close()">
+      <mat-icon>close</mat-icon>
+      Abbrechen
+    </button>
+    <button mat-raised-button color="primary" (click)="onSubmit()">
+      <mat-icon>save</mat-icon>
+      Speichern
+    </button>
+  </div>
+</form>

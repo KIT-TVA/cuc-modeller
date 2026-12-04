@@ -1,0 +1,59 @@
+@import "../../../../styles";
+@import "tabulator-tables";
+@import "tabulator-tables/src/scss/themes/materialize/tabulator_materialize.scss";
+
+.tabulator {
+  border: none;
+  background: transparent;
+
+  * {
+    font-size: 14px;
+    color: white !important;
+  }
+
+  .tabulator-header {
+    font-weight: normal;
+    font-size: 16px;
+    border-bottom: 2px solid white;
+
+    .tabulator-col {
+      height: 48px;
+      background: transparent;
+      border: none;
+      padding: 0 7px;
+    }
+  }
+  .tabulator-row {
+    border-bottom: 1px solid $primary;
+    min-height: 48px;
+    vertical-align: middle;
+
+    .tabulator-cell {
+      height: auto !important;
+      padding: 16px 7px;
+      border-right: none;
+      vertical-align: middle;
+      color: white;
+    }
+
+    .tabulator-cell:first-of-type {
+      padding-left: 24px;
+    }
+  }
+  .tabulator-header {
+    background: transparent;
+    color: white;
+  }
+  .tabulator-editing {
+    border: none !important;
+    * {
+      background: white !important;
+      color: black !important;
+    }
+  }
+}
+
+.tabulator-edit-list * {
+  color: white !important;
+  background: $background;
+}

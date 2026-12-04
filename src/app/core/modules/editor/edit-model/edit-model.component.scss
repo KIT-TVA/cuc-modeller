@@ -1,0 +1,66 @@
+@use "../../../../../styles" as styles;
+
+.content {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+
+::ng-deep .mat-menu-panel {
+  margin-top: 12px;
+  border-radius: 8px;
+}
+
+div#editor {
+  width: 100%;
+
+  div#wrapper {
+    height: 100%;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    div#paper {
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      width: 100%;
+      border: none !important;
+      position: relative;
+
+      &.loading::after {
+        content: ""; // ::before and ::after both require content
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("https://icons8.com/preloaders/generator.php?image=1487&speed=9&fore_color=000000&back_color=FFFFFF&size=256x256&transparency=1&reverse=0&orig_colors=0&gray_transp=0&image_type=1&inverse=0&flip=0&frames_amount=28&word=237-261-157-41-266-237-41-257-237-266-57-41-227-41-36-36-36");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 20%;
+        background-color: white;
+        opacity: 0.7;
+      }
+    }
+  }
+}
+
+app-toolbar {
+  width: 30rem;
+  min-width: 30rem;
+  height: calc(100vh - 6rem);
+  background: styles.$grey-darken-2;
+}
+
+app-infobar {
+  width: 30rem;
+  height: calc(100vh - 4rem);
+  background: styles.$grey-darken-2;
+}
+
+app-right-bar {
+  height: calc(100vh - 6rem);
+  background: styles.$grey-darken-2;
+}

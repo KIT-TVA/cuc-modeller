@@ -1,0 +1,53 @@
+<ng-template #confirmDialog>
+  <div class="confirm-dialog">
+    <h1 class="inner">Confirm Deletion</h1>
+    <div class="delete-confirm-text">Do you really want to delete?</div>
+    <div class="actions">
+      <button mat-button (click)="onCancel()">Cancel</button>
+      <button mat-button (click)="onConfirm()">Delete</button>
+    </div>
+  </div>
+</ng-template>
+
+<mat-table [dataSource]="models ?? []">
+  <ng-container matColumnDef="name">
+    <mat-header-cell *matHeaderCellDef> Name</mat-header-cell>
+    <mat-cell *matCellDef="let model"> {{ model.name }}</mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="description">
+    <mat-header-cell *matHeaderCellDef> Beschreibung</mat-header-cell>
+    <mat-cell *matCellDef="let model">
+      <p [innerText]="model.description"></p>
+    </mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="background_img">
+    <mat-header-cell *matHeaderCellDef> Model Bild</mat-header-cell>
+    <mat-cell *matCellDef="let model; let i = index">
+      <img [src]="imageSrc[i]" class="model-background-image" />
+    </mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="actions">
+    <mat-header-cell *matHeaderCellDef> Aktionen</mat-header-cell>
+    <mat-cell *matCellDef="let model">
+      <a
+        mat-icon-button
+        routerLink="edit/{{ model.id }}"
+        (click)="selectModel(model)"
+        class="edit-button"
+      >
+        <mat-icon>edit</mat-icon>
+      </a>
+      <button mat-icon-button (click)="deleteModel(model.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+      <button mat-icon-button (click)="exportModel(model.id)">
+        <mat-icon>file_open</mat-icon>
+      </button>
+      <!-- <button mat-icon-button (click)="createPDF(model.id)">
+        <mat-icon>ios_share</mat-icon>
+      </button> -->
+    </mat-cell>
+  </ng-container>
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+</mat-table>

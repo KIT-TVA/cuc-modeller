@@ -1,0 +1,86 @@
+@use "../../../../../../styles" as styles;
+
+.form {
+  position: relative;
+}
+
+.left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 400px;
+}
+
+.right {
+  position: absolute;
+  left: 400px;
+  top: 0;
+  right: 0;
+}
+
+.container {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 536px;
+}
+
+.largeInput {
+  display: flex;
+
+  border-radius: 5px;
+  border: 2px solid styles.$grey-darken-1;
+  font-size: 1.125rem;
+  background-color: styles.$grey-darken-1;
+  outline: none;
+  color: white;
+  overflow: auto;
+  resize: none;
+  width: 16.625rem;
+  height: 2.5rem;
+}
+
+.endButton {
+  width: 16.625rem;
+  margin-top: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.element {
+  margin-top: 0.2rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.2rem;
+  background-color: #757575;
+  overflow: hidden;
+  color: white;
+  white-space: nowrap;
+
+  display: flex;
+  //align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+
+  &:hover {
+    background-color: blue;
+  }
+}
+
+.active {
+  background-color: blue;
+}
+
+.titel {
+  padding-bottom: 1rem;
+  font-weight: bold;
+  color: white;
+}
+
+.botPad {
+  padding-bottom: 1rem;
+}
+
+.plusButton {
+  margin-left: auto;
+}

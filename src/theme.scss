@@ -1,0 +1,153 @@
+/**
+* Generated theme by Material Theme Generator
+* Updated for Angular Material 19 using the new theming API.
+*/
+
+@use "@angular/material" as mat;
+@use "sass:map";
+@use "sass:color"; // Use Sass color module for color adjustments
+
+/* Include Angular Material core styles */
+@include mat.core();
+
+/* Import Google Fonts */
+@import "https://fonts.googleapis.com/css?family=Material+Icons";
+@import url("https://fonts.googleapis.com/css?family=Roboto:300,400,500");
+
+$dark-text: #000000;
+$dark-primary-text: rgba($dark-text, 0.87);
+$dark-accent-text: rgba($dark-primary-text, 0.54);
+$dark-disabled-text: rgba($dark-primary-text, 0.38);
+$dark-dividers: rgba($dark-primary-text, 0.12);
+$dark-focused: rgba($dark-primary-text, 0.12);
+
+$light-text: #ffffff;
+$light-primary-text: $light-text;
+$light-accent-text: rgba($light-text, 0.7);
+$light-disabled-text: rgba($light-text, 0.5);
+$light-dividers: rgba($light-text, 0.12);
+$light-focused: rgba($light-text, 0.12);
+
+$grey-darken-4: #121212;
+$grey-darken-3: #181818;
+$grey-darken-2: #282828;
+$grey-darken-1: #404040;
+$grey-base: #676767;
+$grey-lighten-1: #8d8d8d;
+$grey-lighten-2: #b3b3b3;
+
+$red-base: #fa4554;
+$red-lighten-1: #ff858f;
+
+$blue-base: #34547a;
+
+$mat-dark-theme-foreground: (
+  base: $light-text,
+  divider: $light-dividers,
+  dividers: $light-dividers,
+  disabled: $light-disabled-text,
+  disabled-button: rgba($light-text, 0.3),
+  disabled-text: $light-disabled-text,
+  elevation: $light-text,
+  hint-text: $light-disabled-text,
+  secondary-text: $light-accent-text,
+  accent-text: $light-accent-text,
+  icon: $light-text,
+  icons: $light-text,
+  text: $light-text,
+  slider-min: $light-text,
+  slider-off: rgba($light-text, 0.3),
+  slider-off-active: rgba($light-text, 0.3),
+);
+
+// Dark bg
+$dark-background: #2b2b2c;
+$dark-bg-lighter-5: color.adjust($dark-background, $lightness: 5%);
+$dark-bg-lighter-10: color.adjust($dark-background, $lightness: 10%);
+$dark-bg-lighter-20: color.adjust($dark-background, $lightness: 20%);
+$dark-bg-lighter-30: color.adjust($dark-background, $lightness: 30%);
+$light-bg-alpha-4: rgba(#fafafa, 0.04);
+$light-bg-alpha-12: rgba(#fafafa, 0.12);
+
+// Background palette for dark themes.
+$mat-dark-theme-background: (
+  background: $dark-background,
+  status-bar: $dark-bg-lighter-20,
+  app-bar: $dark-bg-lighter-5,
+  hover: $light-bg-alpha-4,
+  card: $dark-bg-lighter-5,
+  dialog: $dark-bg-lighter-5,
+  tooltip: $dark-bg-lighter-20,
+  disabled-button: $light-bg-alpha-12,
+  raised-button: $dark-bg-lighter-5,
+  focused-button: $light-focused,
+  selected-button: $dark-bg-lighter-20,
+  selected-disabled-button: $dark-bg-lighter-30,
+  disabled-button-toggle: $dark-bg-lighter-10,
+  unselected-chip: $dark-bg-lighter-20,
+  disabled-list-option: $dark-bg-lighter-10,
+);
+
+/* Set CSS custom properties for color overrides */
+body {
+  --primary-color: $red-base;
+  --primary-lighter-color: #fec7cc;
+  --primary-darker-color: #f82d3a;
+  --text-primary-color: #ffffff;
+  --text-primary-lighter-color: rgba(#000000, 0.87);
+  --text-primary-darker-color: #ffffff;
+
+  --accent-color: #797979;
+  --accent-lighter-color: #d7d7d7;
+  --accent-darker-color: #5c5c5c;
+  --text-accent-color: #ffffff;
+  --text-accent-lighter-color: rgba(#000000, 0.87);
+  --text-accent-darker-color: #ffffff;
+
+  --warn-color: #ff0000;
+  --warn-lighter-color: #ffb3b3;
+  --warn-darker-color: #ff0000;
+  --text-warn-color: #ffffff;
+  --text-warn-lighter-color: rgba(#000000, 0.87);
+  --text-warn-darker-color: #ffffff;
+}
+
+/* =====================================
+   Component Overrides
+   ===================================== */
+
+/* Adjust buttons for proper line-height */
+.mat-raised-button,
+.mat-stroked-button,
+.mat-mdc-raised-button,
+.mat-flat-button {
+  min-width: 3em;
+  padding: 0 1.15em;
+  margin: 0 0.65em;
+  line-height: 36.4px;
+  background-color: $red-base;
+}
+
+/* Chip styles */
+.mat-standard-chip {
+  min-height: 2.5em;
+  padding: 0.5em 0.85em;
+}
+
+/* Material icons styling */
+.material-icons {
+  font-family: "Material Icons", "Material Icons";
+  font-size: 24px;
+
+  .mat-badge-content {
+    font-family: "Roboto";
+  }
+}
+
+/* Additional color variables (if needed) */
+$primary: #129482;
+$redTeamColor: #52222f;
+$blueTeamColor: #07554d;
+$accent: #797979;
+$warn: #ff0000;
+$background: #2b2b2c;

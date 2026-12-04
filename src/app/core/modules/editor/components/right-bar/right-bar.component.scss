@@ -1,0 +1,236 @@
+@use "../../../../../../styles" as styles;
+
+:host {
+  box-sizing: border-box;
+
+  // makes the sidenav stay in place, even when content is scrollable
+  position: sticky;
+  // top: 0;
+
+  // make width transition smooth when not resizing manually
+  &:not(.resizing) {
+    transition: width 0.6s cubic-bezier(0.02, 0.68, 0.63, 0.98);
+  }
+}
+
+._separator {
+  border: 1px solid styles.$grey-darken-1;
+  margin: 1rem 0 2rem 0;
+  width: 100%;
+}
+
+.form {
+  margin: 1rem 1.2rem 1.2rem 1.2rem;
+}
+
+.sidebar {
+  background-color: #282828;
+  color: #ffff;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 1rem 1.2rem 1.2rem 1.2rem;
+}
+
+.sidebar label {
+  margin: 0.625rem 0 0 0;
+  color: styles.$grey-lighten-1;
+}
+
+.resize-handle {
+  height: 100%;
+  background-color: rgb(165, 165, 165);
+  // background-color: rgb(249, 5, 5);
+  width: 2px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: ew-resize;
+
+  // these prevent text selection while dragging
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+  transition:
+    background-color 0.2s ease-out,
+    width 0.2s ease-out;
+
+  &:hover {
+    width: 3px;
+    background-color: rgb(93, 159, 235);
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    height: 100%;
+    width: 24px;
+    position: absolute;
+    right: -12px;
+    z-index: 1;
+  }
+
+  // buffer to avoid flickering cursor when resizing
+  &.resizing::after {
+    width: 100px;
+    right: calc(-100px / 2);
+  }
+}
+
+.firstHeadline {
+  margin-top: 0;
+  padding-top: 2rem;
+}
+
+.secondHeadline {
+  padding-top: 1rem;
+}
+
+.smallInput {
+  border-radius: 5px;
+  width: 8rem;
+  background-color: styles.$grey-darken-1;
+  outline: none;
+  color: white;
+  border: 2px solid styles.$grey-darken-1;
+  text-align: center;
+  padding-left: 2rem;
+  height: 2.5rem;
+  font-size: 1.125rem;
+}
+
+.largeInput {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 5px;
+  border: 2px solid styles.$grey-darken-1;
+  font-size: 1.125rem;
+  background-color: styles.$grey-darken-1;
+  outline: none;
+  color: white;
+  overflow: auto;
+  resize: none;
+  box-sizing: border-box;
+  width: 340px;
+  height: 2.5rem;
+}
+
+.descriptionInput {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  border-radius: 5px;
+  border: 2px solid styles.$grey-darken-1;
+  font-size: 1.125rem;
+  background-color: styles.$grey-darken-1;
+  outline: none;
+  color: white;
+  resize: none;
+  box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  // height: 200px;
+  height: 400px;
+  width: 100%;
+}
+
+.descriptionContainer {
+  width: 100%;
+}
+
+.id {
+  padding-bottom: 1rem;
+  font-weight: bold;
+}
+
+.container {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+}
+
+.containerBackground {
+  display: flex;
+  flex-flow: column;
+  justify-content: flex-start;
+}
+
+.input-container {
+  position: relative;
+  margin: 0.625rem 0 0.625rem 0.625rem;
+}
+
+.input-container .inside {
+  position: absolute;
+  left: 0.625rem;
+  font-size: 1.25rem;
+  color: styles.$grey-lighten-1;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.padding {
+  padding: 0.5rem;
+}
+
+.bigPadding {
+  padding: 1rem;
+}
+
+.center {
+  align-items: center;
+  justify-content: center;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.button {
+  width: 8rem;
+}
+
+.element {
+  margin-top: 0.2rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+
+  &:hover {
+    background-color: styles.$grey-darken-1;
+  }
+}
+
+.active {
+  background-color: styles.$grey-darken-1;
+}
+
+.containerCategories {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 400px;
+}
+
+.paddingTop {
+  padding-top: 1rem;
+}
+
+.lastButton {
+  margin-left: 0;
+}
+
+a {
+  color: styles.$primary;
+}

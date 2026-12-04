@@ -1,0 +1,250 @@
+<!-- sidebar.component.html -->
+<div class="sidebar" id="sidebar" [style.width.px]="sidebarWidth">
+  <div *ngIf="!disabled">
+    <!-- <h2 class="firstHeadline">{{ nameinput }}</h2>
+
+    <hr class="_separator"/> -->
+
+    <div class="">
+      <h2 class="secondHeadline">Element</h2>
+
+      <label for="name" class="label">Name</label>
+      <div class="container">
+        <div class="input-container">
+          <input
+            class="largeInput"
+            id="name"
+            matInput
+            [ngModel]="nameInput"
+            name="name"
+            (blur)="updateName($event)"
+            [disabled]="disabled"
+          />
+        </div>
+      </div>
+
+      <label for="width" class="label">Dimensions</label>
+      <div class="container">
+        <div class="input-container">
+          <i class="icon fas fa-hashtag inside">W</i>
+          <input
+            class="smallInput"
+            id="width"
+            matInput
+            *ngIf="selectedElement"
+            [ngModel]="
+              editingWidth
+                ? widthInput
+                : (selectedElement!.model!.attributes!.size!.width
+                  | number: '1.2-2')
+            "
+            name="width"
+            (focus)="focusWidth($event)"
+            (blur)="updateWidth($event)"
+            (keydown.enter)="updateWidth($event)"
+            [disabled]="disabled"
+          />
+        </div>
+        <div class="input-container">
+          <i class="icon fas fa-hashtag inside">H</i>
+          <input
+            class="smallInput"
+            id="height"
+            matInput
+            *ngIf="selectedElement"
+            [ngModel]="
+              editingHeight
+                ? heightInput
+                : (selectedElement!.model!.attributes!.size!.height
+                  | number: '1.2-2')
+            "
+            name="height"
+            (focus)="focusHeight($event)"
+            (blur)="updateHeight($event)"
+            (keydown.enter)="updateHeight($event)"
+            [disabled]="disabled"
+          />
+        </div>
+      </div>
+
+      <div class="padding"></div>
+
+      <label for="x">Position</label>
+      <div class="container">
+        <div class="input-container">
+          <i class="icon fas fa-hashtag inside">X</i>
+          <input
+            class="smallInput"
+            id="x"
+            matInput
+            *ngIf="selectedElement"
+            [ngModel]="
+              editingX
+                ? xInput
+                : (selectedElement!.model!.attributes!.position!.x
+                  | number: '1.2-2')
+            "
+            name="x"
+            (focus)="focusX($event)"
+            (blur)="updateX($event)"
+            (keydown.enter)="updateX($event)"
+            [disabled]="disabled"
+          />
+        </div>
+        <div class="input-container">
+          <i class="icon fas fa-hashtag inside">Y</i>
+          <input
+            class="smallInput"
+            id="y"
+            matInput
+            *ngIf="selectedElement"
+            [ngModel]="
+              editingY
+                ? yInput
+                : (selectedElement!.model!.attributes!.position!.y
+                  | number: '1.2-2')
+            "
+            name="y"
+            (focus)="focusY($event)"
+            (blur)="updateY($event)"
+            (keydown.enter)="updateY($event)"
+            [disabled]="disabled"
+          />
+        </div>
+      </div>
+
+      <div class="padding"></div>
+
+      <label for="angle">Angle</label>
+      <div class="container">
+        <div class="input-container">
+          <mat-icon class="inside">change_history</mat-icon>
+          <input
+            class="smallInput"
+            id="angle"
+            matInput
+            *ngIf="selectedElement"
+            [ngModel]="
+              editingAngle
+                ? angleInput
+                : (selectedElement!.model!.attributes!.angle | number: '1.2-2')
+            "
+            name="angle"
+            (focus)="focusAngle($event)"
+            (blur)="updateAngle($event)"
+            (keydown.enter)="updateAngle($event)"
+            [disabled]="disabled"
+          />
+        </div>
+      </div>
+
+      <div
+        *ngIf="selectedElement?.model?.attributes?.type === 'links.BaseLink'"
+      >
+        <label for="thickness">Strokewidth</label>
+        <div class="container">
+          <div class="input-container">
+            <mat-icon class="inside">line_weight</mat-icon>
+            <input
+              class="smallInput"
+              id="thickness"
+              matInput
+              *ngIf="selectedElement"
+              [ngModel]="
+                editingLineWidth
+                  ? lineWidthInput
+                  : (selectedElement!.model!.attributes!.attrs!.line!
+                      .strokeWidth | number: '1.2-2')
+              "
+              name="angle"
+              (focus)="focusLineWidth($event)"
+              (blur)="updateLineWidth($event)"
+              (keydown.enter)="updateLineWidth($event)"
+              [disabled]="disabled"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="bigPadding"></div>
+    </div>
+
+    <hr class="_separator" />
+
+    <div class="">
+      <h2 class="secondHeadline">Model</h2>
+
+      <label for="description">Description</label>
+      <div class="containerBackground">
+        <div class="descriptionContainer">
+          <textarea
+            class="descriptionInput"
+            id="description"
+            *ngIf="currentElement"
+            [(ngModel)]="descriptionInput"
+            name="description"
+            (focus)="editingDescription = true"
+            (blur)="updateDescription($event)"
+            (keydown.enter)="updateDescription($event)"
+            [disabled]="disabled"
+          ></textarea>
+        </div>
+
+        <div class="paddingTop lastButton">
+          <button mat-raised-button color="primary" (click)="openDialog()">
+            Set Channel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="disabled" class="">
+    <h2 class="firstHeadline">Background</h2>
+
+    <hr class="_separator" />
+
+    <div class="containerBackground">
+      <button
+        mat-raised-button
+        color="primary"
+        onclick="document.getElementById('file').click()"
+      >
+        Change Background
+      </button>
+      <div class="input-container">
+        <mat-icon class="inside">contrast</mat-icon>
+        <input
+          class="smallInput"
+          id="transparency"
+          matInput
+          [ngModel]="
+            editingTransparency
+              ? transparencyInput
+              : (currentTransparency | number: '1.2-2')
+          "
+          name="angle"
+          (focus)="focusTransparency($event)"
+          (blur)="updateTransparency($event)"
+          (keydown.enter)="updateTransparency($event)"
+        />
+      </div>
+    </div>
+
+    <input
+      id="file"
+      name="file"
+      type="file"
+      accept="image/*"
+      (change)="onFileChange($event)"
+      style="display: none"
+    />
+  </div>
+</div>
+
+<!-- Resize Handle -->
+<div
+  class="resize-handle"
+  [class.resizing]="resizingEvent.isResizing"
+  (mousedown)="startResizing($event)"
+></div>

@@ -1,0 +1,29 @@
+<mat-card>
+  <mat-card-title>
+    <h1>Modelle</h1>
+  </mat-card-title>
+  <mat-card-content>
+    <div class="button-row">
+      <button
+        mat-raised-button
+        color="primary"
+        id="add-model-btn"
+        (click)="openAddModelDialog()"
+      >
+        Neues Modell
+        <mat-icon>add</mat-icon>
+      </button>
+      <button
+        mat-raised-button
+        color="primary"
+        id="import-model-btn"
+        (click)="openImportModelDialog()"
+      >
+        Modell importieren
+        <mat-icon>upload</mat-icon>
+      </button>
+    </div>
+
+    <app-cac-modellist [models]="models | async"></app-cac-modellist>
+  </mat-card-content>
+</mat-card>

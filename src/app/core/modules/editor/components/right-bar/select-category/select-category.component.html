@@ -1,0 +1,28 @@
+<div class="form">
+  <div class="container">
+    <div *ngFor="let category of data.categories; let i = index">
+      <div class="botPad">
+        <div class="titel">{{ category.name }}:</div>
+
+        <div *ngFor="let item of category.items; let i = index">
+          <div
+            class="element"
+            [ngClass]="{ active: isInCategory(category.name, item) }"
+            mat-raised-button
+            (click)="addToCategory(category.name, item)"
+          >
+            {{ item }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <button
+      class="endButton"
+      mat-raised-button
+      color="primary"
+      (click)="onNoClick()"
+    >
+      Close
+    </button>
+  </div>
+</div>

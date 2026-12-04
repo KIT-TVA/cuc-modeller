@@ -1,0 +1,91 @@
+/* You can add global styles to this file, and also import other style files */
+@use "@angular/material" as mat;
+@use "./theme" as theme;
+@use "@circlon/angular-tree-component/css/angular-tree-component.css";
+// styles.scss
+@forward "./theme";
+
+body {
+  margin: 0;
+  background-color: #282828;
+  background-size: 100vw 120vh;
+  font-family: "Roboto", sans-serif;
+}
+
+h1,
+h2,
+mat-card-title,
+th,
+mat-toolbar,
+button {
+  text-transform: uppercase;
+}
+
+mat-card {
+  background: rgba(56, 56, 57, 0.7) !important;
+}
+
+mat-card mat-card {
+  width: 96%;
+  margin: 0 auto;
+  background: #505051 !important;
+}
+
+mat-card table {
+  background: theme.$background !important;
+}
+
+table {
+  width: 100%;
+  padding: 0 5px;
+
+  tbody {
+    tr {
+      transition: all 300ms;
+    }
+
+    tr:hover {
+      background-color: rgba(79, 79, 79, 0.5) !important;
+    }
+  }
+}
+
+img,
+::ng-deep img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+.mat-dialog-container {
+  padding: 0 !important;
+}
+
+//Never show a scrollbar at a sidebar
+.mat-drawer-inner-container::-webkit-scrollbar {
+  display: none;
+}
+
+a {
+  color: theme.$primary;
+}
+
+mat-icon[svgIcon] {
+  color: white;
+  font-size: inherit;
+  vertical-align: sub;
+}
+
+.toast-top-right {
+  top: 70px !important;
+}
+
+.cdk-drop-list-dragging {
+  cursor: crosshair;
+}
+
+.cdk-drag-placeholder {
+  display: none !important;
+}

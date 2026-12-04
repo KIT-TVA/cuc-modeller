@@ -1,0 +1,183 @@
+<ng-template #filterDialog>
+  <div class="form">
+    <div class="container">
+      <h1 class="color">Filter</h1>
+      <div *ngFor="let category of categories; let i = index">
+        <div class="titel">{{ category.name }}:</div>
+
+        <div *ngFor="let item of category.items; let i = index">
+          <div
+            class="element"
+            mat-raised-button
+            (click)="addFilterElement(category.name, item)"
+            [ngClass]="{ active: isNotInFilter(category.name, item) }"
+          >
+            {{ item }}
+          </div>
+        </div>
+      </div>
+      <button
+        class="endButton"
+        mat-raised-button
+        color="primary"
+        (click)="closeDialog()"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<div class="parent-container">
+  <div class="_toolbar">
+    <div class="_row">
+      <div class="_header">Sequence Elements</div>
+      <button mat-icon-button>
+        <mat-icon (click)="addSequence()">add</mat-icon>
+      </button>
+    </div>
+    <div>
+      <div *ngFor="let sequence of sequences; let i = index">
+        <div
+          class="_element"
+          [ngClass]="{ _active: getSelectedSequence() === sequence.id }"
+          (click)="selectSequence(sequence)"
+          (dblclick)="enableEditing(sequence)"
+          (contextmenu)="openContextMenu($event, sequence)"
+        >
+          <div *ngIf="editingElement?.id !== sequence.id">
+            {{ sequence.name }}
+          </div>
+
+          <input
+            *ngIf="editingElement?.id === sequence.id"
+            type="text"
+            [(ngModel)]="sequence.name"
+            (blur)="disableEditing(sequence)"
+            (keydown.enter)="disableEditing(sequence)"
+            class="edit-input"
+            #nameInput
+          />
+        </div>
+      </div>
+      <mat-menu #contextMenu="matMenu" [overlapTrigger]="false">
+        <button mat-menu-item (click)="deleteSequence()">
+          <mat-icon>delete</mat-icon>
+          Delete
+        </button>
+      </mat-menu>
+      <div
+        #menuTrigger="matMenuTrigger"
+        [matMenuTriggerFor]="contextMenu"
+        style="visibility: hidden; position: fixed"
+        [style.left]="menuTopLeftPosition.x"
+        [style.top]="menuTopLeftPosition.y"
+      ></div>
+    </div>
+
+    <hr class="_separator" />
+
+    <div class="_row">
+      <div class="_header">Views</div>
+      <button mat-icon-button>
+        <mat-icon (click)="addView()">add</mat-icon>
+      </button>
+    </div>
+    <div>
+      <div *ngFor="let view of views; let i = index">
+        <div
+          class="_element"
+          [ngClass]="{ _active: getSelectedView() === view.id }"
+          (click)="selectView(view)"
+          (dblclick)="enableEditing(view)"
+          (contextmenu)="openContextMenu($event, view)"
+        >
+          <div *ngIf="editingElement?.id !== view.id">
+            {{ view.name }}
+          </div>
+
+          <input
+            *ngIf="editingElement?.id === view.id"
+            type="text"
+            [(ngModel)]="view.name"
+            (blur)="disableEditing(view)"
+            (keydown.enter)="disableEditing(view)"
+            class="edit-input"
+            #nameInput
+          />
+        </div>
+      </div>
+    </div>
+
+    <hr class="_separator" />
+    <div class="_row">
+      <div class="_header">Elements</div>
+      <button mat-icon-button>
+        <mat-icon
+          *ngIf="
+            filterElements !== null && Object.keys(filterElements).length !== 0
+          "
+          class="_icon"
+          (click)="showFilterDialog()"
+          svgIcon="filter-filled"
+        ></mat-icon>
+        <mat-icon
+          *ngIf="
+            filterElements === null || Object.keys(filterElements).length === 0
+          "
+          class="_icon"
+          svgIcon="filter"
+          (click)="showFilterDialog()"
+        >
+        </mat-icon>
+      </button>
+    </div>
+    <div class="scrollable-container">
+      <div *ngFor="let element of getElements(); let i = index">
+        <div
+          class="_element"
+          (click)="selectElement(element)"
+          (dblclick)="enableEditing(element)"
+          [ngClass]="{ _active: selectedElementID() === element.model.id }"
+        >
+          <mat-icon class="_icon" svgIcon="{{ getElementIcon(element) }}">
+          </mat-icon>
+
+          <div *ngIf="editingElement?.model?.id !== element.model.id">
+            {{ element.model.name }}
+          </div>
+
+          <input
+            *ngIf="editingElement?.model?.id === element.model.id"
+            type="text"
+            [(ngModel)]="element.model.name"
+            (blur)="disableEditing(element)"
+            (keydown.enter)="disableEditing(element)"
+            class="edit-input"
+            #nameInput
+          />
+        </div>
+      </div>
+
+      <hr class="_separator" />
+
+      <div *ngIf="(getCatalogElements() | async)?.length !== 0" class="_row">
+        <div class="_header">Catalog</div>
+      </div>
+      <div>
+        <div
+          *ngFor="let element of getCatalogElements() | async; let i = index"
+        >
+          <div class="_element" (dblclick)="addNewElementView(element)">
+            <mat-icon class="_icon" svgIcon="{{ getNodeElementIcon(element) }}">
+            </mat-icon>
+
+            <div>
+              {{ element.name }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

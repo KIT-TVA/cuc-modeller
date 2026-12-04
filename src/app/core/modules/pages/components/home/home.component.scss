@@ -1,0 +1,38 @@
+@use "../../../../../../styles" as styles;
+
+mat-card {
+  width: 100%;
+  max-width: 1300px;
+  margin: 20px auto;
+
+  mat-card-title {
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  mat-card-content {
+    button#add-model-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 10px;
+      background: styles.$primary;
+    }
+    button#import-model-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 10px;
+      background: styles.$primary;
+    }
+  }
+}
+
+h1 {
+  color: styles.$light-text;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+}

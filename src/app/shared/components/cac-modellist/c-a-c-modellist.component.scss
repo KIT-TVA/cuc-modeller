@@ -1,0 +1,52 @@
+@use "../../../../styles" as styles;
+
+.confirm-dialog {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  width: auto; // Adjust width to fit content
+  height: auto; // Adjust height to fit content
+
+  .actions {
+    margin-top: 1rem;
+  }
+}
+
+.confirm-dialog .inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: styles.$light-text;
+}
+
+.delete-confirm-text,
+.edit-button {
+  color: styles.$light-text;
+}
+
+mat-table {
+  mat-row {
+    height: 100px;
+
+    img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      margin-right: 10px;
+    }
+
+    p {
+      width: 90%;
+      display: -webkit-box;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: normal;
+      margin: 0;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+    }
+  }
+}

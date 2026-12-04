@@ -1,0 +1,53 @@
+@use "../../../../../../../styles" as styles;
+
+.form {
+  position: absolute;
+}
+
+.container {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 536px;
+  width: 336px;
+}
+
+.endButton {
+  width: 16.625rem;
+  margin-top: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.element {
+  margin-top: 0.2rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.2rem;
+  background-color: #757575;
+  overflow: auto;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+
+  &:hover {
+    background-color: blue;
+  }
+}
+
+.active {
+  background-color: blue;
+}
+
+.titel {
+  padding-bottom: 0.5rem;
+  font-weight: bold;
+  color: white;
+}
+
+.botPad {
+  padding-bottom: 1rem;
+}

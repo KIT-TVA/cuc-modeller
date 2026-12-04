@@ -1,0 +1,119 @@
+variables:
+  GIT_STRATEGY: clone
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE == "push" && $CI_OPEN_MERGE_REQUESTS'
+      when: never
+    - when: always
+
+default:
+  image: ubuntu:latest
+  timeout: 1 hour
+
+stages:
+  - lint
+  - build
+  - test
+  - deploy
+
+.frontend:
+  image: node:16-slim
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [.npm/]
+  before_script:
+    - cd frontend
+    - export DEBIAN_FRONTEND=non_interactive
+    - export CHROME_BIN=/usr/bin/google-chrome
+    - apt-get update && apt-get install -y --no-install-recommends wget gnupg ca-certificates
+    - wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add -
+    - sh -c 'echo "deb [arch=amd64] https://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google.list'
+    - apt-get update && apt-get install -y --no-install-recommends google-chrome-stable
+    - npm ci --cache .npm --prefer-offline
+
+.backend:
+  image: php:8.1-alpine
+  before_script:
+    - cd backend
+    - apk update && apk add git curl
+    - apk add --no-cache libpng libpng-dev && docker-php-ext-install gd && apk del libpng-dev
+    - docker-php-ext-install exif
+    - curl -s https://getcomposer.org/installer | php
+    - alias composer='php composer.phar'
+
+check-formatting-frontend:
+  stage: lint
+  extends: .frontend
+  needs: []
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: [frontend/**]
+  script:
+    - npm run format:check
+
+lint-frontend:
+  stage: lint
+  extends: .frontend
+  needs: []
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: [frontend/**]
+  script:
+    - npm run lint
+
+build-frontend:
+  stage: build
+  extends: .frontend
+  needs: []
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - frontend/dist/
+    expire_in: 2 days
+
+build-backend:
+  stage: build
+  extends: .backend
+  needs: []
+  script:
+    - COMPOSER_MIRROR_PATH_REPOS=1 composer install --optimize-autoloader --no-dev --prefer-dist
+  artifacts:
+    paths:
+      - backend/vendor
+    expire_in: 2 days
+
+test-frontend:
+  stage: test
+  extends: .frontend
+  needs: []
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: [frontend/**]
+  script:
+    - npm run test:ci
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: frontend/coverage/cobertura-coverage.xml
+      junit: frontend/test-results/**/*.xml
+
+test-backend:
+  stage: test
+  extends: .backend
+  needs: []
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: [backend/**]
+  script:
+    - COMPOSER_MIRROR_PATH_REPOS=1 composer install --prefer-dist
+    - ./vendor/bin/phpunit --coverage-text --colors=never --stop-on-failure --coverage-cobertura coverage.xml --log-junit report.xml
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: backend/coverage.xml
+      junit: backend/report.xml
